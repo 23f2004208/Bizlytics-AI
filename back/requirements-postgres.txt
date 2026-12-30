@@ -1,0 +1,9 @@
+# PostgreSQL driver — needed only when DATABASE_URL points at PostgreSQL.
+#
+#   pip install -r requirements-postgres.txt
+#   DATABASE_URL=postgresql+psycopg://user:password@host:5432/bizlytics
+#
+# Verified on 2026-10-09: the migrations and the full test suite pass with this driver
+# against PostgreSQL 18.4 (Python 3.13, Windows), run with
+#   TEST_DATABASE_URL=postgresql+psycopg://... pytest
+psycopg[binary]==3.3.6

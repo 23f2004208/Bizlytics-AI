@@ -1,0 +1,12 @@
+.env
+*.db
+research_papers/**/*.pdf
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+front/dist/
+results/
+back/results/
+.DS_Store

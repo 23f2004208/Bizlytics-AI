@@ -1,0 +1,12 @@
+[project]
+name = "bizlytics-ai-backend"
+version = "0.1.0"
+description = "Bizlytics AI API — auth, file and shared-sheet ingestion, sales data pipeline, dashboard and ML analytics."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "error::DeprecationWarning:app.*",
+]

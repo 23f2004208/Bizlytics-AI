@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+
+/* The theme is the data-theme attribute on <html> (theme-init.js before paint, then ThemeProvider). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Colours taken from the two background photos: a cool slate-blue sky, golden-hour light on the
+ * branches, and the dark branches themselves. Light = clear sky with sunlit gold; dark = indigo
+ * dusk with a peach glow. Every text colour reaches WCAG AA on glass and on the blurred background.
+ */
+
+/* Light: sunlit branches against a clear sky. */
+:root {
+  --bg-image: url('/backgrounds/light.jpg');
+  --bg-overlay: rgba(244, 246, 250, 0.64);
+
+  /* Base tone of the glass; tints (bg-canvas/50) and labels on dark fills use it. */
+  --bg: #f4f6fa;
+  /* A step deeper than the glass: neutral chips, hover fills. */
+  --surface: #dde3ec;
+
+  --glass-bg: rgba(244, 246, 250, 0.62);
+  --glass-bg-elevated: rgba(244, 246, 250, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 0 0 1px rgba(27, 36, 51, 0.06), 0 8px 32px rgba(27, 36, 51, 0.12);
+  --glass-filter: blur(18px) saturate(140%);
+
+  --text: #1b2433;
+  --text-secondary: #344051;
+  --text-muted: #4c5869;
+
+  /* Golden-hour amber. */
+  --accent: #a8692a;
+  --accent-hover: #8f5822;
+  /* The gold can't reach 3:1 on the mid-tone sky, so keyboard focus rings use the ink colour. */
+  --focus-ring: var(--text);
+
+  --button-bg: #cf9145;
+  --button-text: #1b2433;
+  --button-hover: #dba25a;
+
+  --success: #1f6039;
+  --warning: #b45309;
+  --danger: #a51d27;
+  --info: #235a8e;
+
+  --chart-1: #24324a;
+  --chart-2: #c0843a;
+  --chart-3: #5b7899;
+  --chart-4: #8a5a2e;
+  --chart-5: #9fb2c8;
+  --chart-6: #d9b27a;
+  --chart-grid: rgba(27, 36, 51, 0.08);
+}
+
+/* Dark: branch silhouettes against an indigo dusk with a peach glow. */
+[data-theme='dark'] {
+  --bg-image: url('/backgrounds/dark.jpg');
+  --bg-overlay: rgba(8, 9, 14, 0.6);
+
+  --bg: #12141c;
+  --surface: #262a38;
+
+  --glass-bg: rgba(18, 20, 28, 0.55);
+  --glass-bg-elevated: rgba(18, 20, 28, 0.8);
+  --glass-border: rgba(233, 181, 122, 0.14);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-filter: blur(20px) saturate(140%);
+
+  --text: #f3eee7;
+  --text-secondary: #bfc2cc;
+  --text-muted: #9ca1ae;
+
+  /* The peach glow in the clouds. */
+  --accent: #e9b57a;
+  --accent-hover: #f2c894;
+  --focus-ring: var(--accent);
+
+  --button-bg: #e9b57a;
+  --button-text: #14161e;
+  --button-hover: #f2c894;
+
+  --success: #86c79d;
+  --warning: #f39a5b;
+  --danger: #f58c84;
+  --info: #8db7e6;
+
+  --chart-1: #e9b57a;
+  --chart-2: #8db7e6;
+  --chart-3: #f3eee7;
+  --chart-4: #b9855a;
+  --chart-5: #7b88ab;
+  --chart-6: #d8c2a3;
+  --chart-grid: rgba(243, 238, 231, 0.08);
+}
+
+/* Chart roles, read by the Recharts components. */
+:root {
+  --chart-series: var(--chart-1);
+  --chart-series-wash: color-mix(in srgb, var(--chart-1) 12%, transparent);
+  /* The second line on a chart (e.g. the expected value). */
+  --chart-context: var(--chart-2);
+  --chart-axis: color-mix(in srgb, var(--text-muted) 50%, transparent);
+  --chart-label: var(--text-secondary);
+  --chart-cursor: color-mix(in srgb, var(--text-muted) 60%, transparent);
+  --chart-surface: var(--bg);
+
+  /* Anomaly severity. */
+  --status-low: var(--info);
+  --status-medium: var(--warning);
+  --status-high: var(--danger);
+}
+
+/* Theme colours only: Tailwind's default colours are switched off. */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  /* `muted` is the app's secondary text (descriptions, labels, captions) and hairline borders. */
+  --color-muted: var(--text-secondary);
+  /* The quietest text: placeholders. */
+  --color-subtle: var(--text-muted);
+  --color-ink: var(--text);
+  /* Filled controls that carry a label: primary buttons, completed steps. */
+  --color-accent-strong: var(--button-bg);
+  --color-accent-strong-hover: var(--button-hover);
+  --color-on-accent: var(--button-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+@theme {
+  --font-sans: 'Geist Variable', 'Geist', 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --tracking-heading: -0.01em;
+  --tracking-kpi: -0.02em;
+  --tracking-label: 0.06em;
+
+  /* Small control shadows tinted with the ink navy instead of black. */
+  --shadow-xs: 0 1px 2px 0 rgb(27 36 51 / 0.06);
+  --shadow-sm: 0 1px 3px 0 rgb(27 36 51 / 0.08), 0 1px 2px -1px rgb(27 36 51 / 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * The theme's photo under a readability overlay (the first layer paints on top), on a fixed
+   * layer behind the page. It is blurred so text that sits straight on the background (page
+   * titles, tabs, field labels) doesn't fight the branches; the overscan hides the blur's
+   * faded edges.
+   */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -40px;
+    z-index: -1;
+    background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  /* Tables and chart text read as data. */
+  table,
+  .recharts-surface text {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* v4 buttons default to cursor: default; keep the pointer for clickable things. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    ::before,
+    ::after {
+      transition:
+        background-color 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+    }
+  }
+}
+
+/*
+ * Glass surfaces. A component class (not a utility) so utilities on the same element —
+ * border-dashed, shadow-none, rounded-* — still win. The element keeps its own border width
+ * and radius; .glass only colours the border.
+ */
+@layer components {
+  .glass,
+  .glass-dense {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Form controls are frosted fields with a small shadow. */
+  :is(input, select, textarea).glass {
+    box-shadow: var(--shadow-xs);
+  }
+
+  /* Elevated glass (tooltips, dropdowns, modals): a more opaque fill so it stays readable over content. */
+  .glass-dense {
+    background-color: var(--glass-bg-elevated);
+  }
+}
+
+/*
+ * Landing hero: the breathing lotus (components/ui/BreathingLotus.tsx). It swells and settles
+ * on a slow breath while the glow behind it rises and fades in step. Still with reduced motion.
+ */
+.lotus-glow {
+  position: absolute;
+  inset: -12% -8%;
+  background: radial-gradient(ellipse 50% 50% at 50% 58%, rgb(246 178 92 / 0.45), rgb(242 165 74 / 0.14) 55%, transparent 75%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.lotus-breath {
+  transform-origin: 50% 85%; /* breathe from the base of the flower */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lotus-breath {
+    animation: lotus-breathe 4s ease-in-out infinite alternate;
+  }
+
+  .lotus-glow {
+    animation: lotus-glow 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes lotus-breathe {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-1.5%) scale(1.045);
+  }
+}
+
+@keyframes lotus-glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}

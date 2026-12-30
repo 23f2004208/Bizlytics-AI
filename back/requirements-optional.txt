@@ -1,0 +1,9 @@
+# Optional: adds Prophet as one more forecasting candidate.
+#
+#   pip install -r requirements-optional.txt
+#
+# The app works without it: forecasting simply leaves Prophet out and compares the
+# other models. The wheel bundles a precompiled Stan model, so no C++
+# compiler is needed (verified on Windows + Python 3.13 on 2026-10-08). Prophet has
+# been in maintenance mode since 1.4.0.
+prophet==1.5.0

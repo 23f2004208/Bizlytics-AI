@@ -1,0 +1,7 @@
+# Extra packages for the offline experiments (python -m experiments.run_all).
+# The app itself does not need them.
+-r requirements-dev.txt
+xgboost==3.4.1
+lightgbm==4.7.0
+# Optional: Prophet as a forecasting candidate and base-paper ensemble member
+# -r requirements-optional.txt
